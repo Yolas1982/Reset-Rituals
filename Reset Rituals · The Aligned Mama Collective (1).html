@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reset Rituals · The Aligned Mama Collective</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,700;1,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#e688c7;--gold-light:#F3C6E3;--gold-pale:#FDF5F8;--gold-text:#611228;--yellow:#f7d480;
+  --teal:#611228;--teal-light:#8A1F3C;--teal-pale:#F9E4F1;
+  --navy:#611228;--text:#2A2A2A;--muted:#5A5055;
+  --white:#ffffff;--off-white:#ffffff;--rose:#FDF5F8;--rose-border:#F3C6E3;--pink:#e688c7;--black:#1A1118;--cream:#FDF5F8;
+  --sidebar:240px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--white);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:400;overflow-x:hidden;min-height:100vh;}
+
+/* ── HERO ── */
+.hero{
+  position:relative;z-index:1;
+  text-align:center;padding:50px 24px 40px;
+  background:linear-gradient(to bottom,rgba(230,136,199,0.07),transparent);
+  border-bottom:1px solid rgba(230,136,199,0.2);
+  max-width:1400px;
+  margin:0 auto;
+  width:100%;
+}
+.hero-eyebrow{font-size:12px;letter-spacing:5px;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:18px;font-weight:500;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(53px, 8.8vw, 98px);font-weight:400;color:var(--navy);line-height:1.05;margin-bottom:14px;}
+.hero h1 em{font-style:italic;color:var(--gold);}
+.hero-sub{font-size:18px;color:var(--muted);max-width:440px;margin:0 auto;line-height:1.78;}
+
+/* ── LAYOUT SHELL ── */
+.app-shell-wrap{
+  max-width:1400px;
+  margin:0 auto;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+}
+.app-shell{
+  display:flex;
+  position:relative;
+  z-index:1;
+  min-height:calc(100vh - 200px);
+}
+
+/* ── LEFT SIDEBAR ── */
+.sidebar{
+  width:280px;
+  flex-shrink:0;
+  position:sticky;
+  top:0;
+  height:100vh;
+  overflow-y:auto;
+  background:rgba(255,255,255,0.97);
+  border-right:1px solid rgba(230,136,199,0.18);
+  padding:40px 0 48px;
+  scrollbar-width:none;
+  backdrop-filter:blur(12px);
+}
+.sidebar::-webkit-scrollbar{display:none;}
+
+.sidebar-label{
+  font-size:16px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--gold);font-weight:600;padding:0 24px;
+  margin-bottom:16px;display:block;
+}
+
+.nav-item{
+  display:flex;align-items:center;gap:12px;
+  padding:13px 24px;
+  background:none;border:none;
+  width:100%;text-align:left;
+  cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+  font-size:17px;font-weight:400;
+  color:var(--muted);
+  letter-spacing:0.5px;
+  transition:all .22s;
+  position:relative;
+  border-left:2px solid transparent;
+}
+.nav-item:hover{color:var(--teal);background:rgba(97,18,40,0.04);}
+.nav-item.active{
+  color:var(--teal);
+  font-weight:500;
+  background:rgba(97,18,40,0.06);
+  border-left-color:var(--teal);
+}
+.nav-icon{font-size:22px;flex-shrink:0;width:24px;text-align:center;}
+.nav-divider{height:1px;background:rgba(230,136,199,0.15);margin:12px 24px;}
+
+/* ── MAIN CONTENT ── */
+.main{
+  flex:1;
+  min-width:0;
+  padding:56px 72px 100px;
+}
+
+/* ── PANELS ── */
+.panel{display:none;animation:fadeIn .32s ease;}
+.panel.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── PANEL INTRO ── */
+.panel-intro{margin-bottom:44px;}
+.panel-intro .label{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:12px;font-weight:500;}
+.panel-intro h2{font-family:'Playfair Display',serif;font-size:clamp(38px, 4.4vw, 60px);font-weight:400;color:var(--navy);line-height:1.1;margin-bottom:12px;}
+.panel-intro p{font-size:18px;color:var(--muted);line-height:1.78;max-width:780px;}
+.gold-rule{width:48px;height:1px;background:var(--gold);margin:14px 0 20px;}
+
+/* ── CALLOUT ── */
+.callout{background:var(--gold-pale);border:1px solid var(--gold-light);border-radius:0;padding:20px 24px;margin-top:22px;display:flex;gap:13px;align-items:flex-start;}
+.callout-teal{background:var(--teal-pale);border-color:rgba(97,18,40,0.3);}
+.callout-icon{font-size:21.6px;flex-shrink:0;margin-top:2px;}
+.callout-text{font-size:16.8px;color:#611228;line-height:1.72;}
+.callout-teal .callout-text{color:#611228;}
+.callout-text strong{color:var(--navy);font-weight:500;display:block;margin-bottom:3px;}
+
+/* ── MORNING TIMELINE ── */
+.timeline{position:relative;padding-left:48px;}
+.timeline::before{content:'';position:absolute;left:14px;top:14px;bottom:14px;width:1px;background:linear-gradient(to bottom,var(--gold),var(--teal),var(--gold));}
+.timeline-item{position:relative;margin-bottom:38px;opacity:0;transform:translateX(-12px);transition:all .5s ease;}
+.timeline-item.visible{opacity:1;transform:translateX(0);}
+.timeline-dot{position:absolute;left:-40px;top:3px;width:22px;height:22px;border-radius:50%;background:var(--white);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:16px;}
+.timeline-time{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);font-weight:500;margin-bottom:5px;display:block;}
+.timeline-title{font-family:'Playfair Display',serif;font-size:28.8px;color:var(--navy);margin-bottom:8px;font-weight:400;}
+.timeline-body{font-size:16.8px;color:var(--muted);line-height:1.76;max-width:720px;}
+.timeline-tip{display:inline-block;margin-top:9px;padding:5px 12px;background:var(--teal-pale);border-left:2px solid var(--teal);font-size:18px;color:var(--teal);border-radius:0;}
+.timeline-tip-link{cursor:pointer;transition:all .2s;padding-right:16px;}
+.timeline-tip-link:hover{background:var(--teal);color:white;border-left-color:var(--teal-light);transform:translateX(3px);}
+
+/* ── ICE BATH ── */
+.steps-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+.step-card{background:var(--off-white);border:1px solid rgba(230,136,199,0.25);border-radius:0;padding:26px 22px;position:relative;transition:all .3s;}
+.step-card:hover{border-color:var(--teal-light);box-shadow:0 8px 24px rgba(97,18,40,0.09);transform:translateY(-3px);}
+.step-number{font-family:'Playfair Display',serif;font-size:57.6px;font-weight:400;color:rgba(230,136,199,0.18);line-height:1;position:absolute;top:10px;right:14px;}
+.step-label{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);font-weight:500;margin-bottom:8px;display:block;}
+.step-title{font-family:'Playfair Display',serif;font-size:24px;color:var(--navy);margin-bottom:8px;}
+.step-desc{font-size:16.8px;color:var(--muted);line-height:1.72;}
+
+/* ── BREATHING ── */
+.breath-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-bottom:40px;}
+.breath-card{padding:28px 24px;border-radius:0;border:1px solid rgba(230,136,199,0.2);position:relative;overflow:hidden;transition:all .3s;cursor:pointer;}
+.breath-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(to right,var(--teal),var(--gold));opacity:0;transition:opacity .3s;}
+.breath-card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(97,18,40,0.09);border-color:rgba(97,18,40,0.28);}
+.breath-card:hover::before{opacity:1;}
+.breath-card.selected{border-color:var(--teal);background:rgba(97,18,40,0.04);transform:translateY(-2px);box-shadow:0 8px 24px rgba(97,18,40,0.12);}
+.breath-card.selected::before{opacity:1;}
+.breath-tag{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);font-weight:500;margin-bottom:8px;display:block;}
+.breath-name{font-family:'Playfair Display',serif;font-size:28px;color:var(--navy);margin-bottom:7px;}
+.breath-pattern{display:inline-block;margin-bottom:13px;padding:4px 12px;background:var(--teal-pale);border-radius:20px;font-size:17px;color:var(--teal);letter-spacing:1px;font-weight:500;}
+.breath-desc{font-size:15px;color:var(--muted);line-height:1.72;}
+/* timer */
+.breath-visual{text-align:center;padding:48px 32px 44px;background:linear-gradient(135deg,var(--teal-pale),var(--gold-pale));border-radius:0;border:1px solid rgba(230,136,199,0.2);display:flex;flex-direction:column;align-items:center;gap:0;}
+.breath-visual-header{margin-bottom:32px;}
+.breath-visual h3{font-family:'Playfair Display',serif;font-size:28px;color:var(--navy);margin-bottom:28px;}
+.breath-visual-sub{font-size:13px;color:var(--muted);opacity:0.7;}
+.breath-timer-wrap{position:relative;display:inline-block;margin-bottom:24px;}
+.breath-circle-wrap{display:flex;flex-direction:column;align-items:center;gap:0;margin-bottom:24px;}
+.breath-circle{width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(97,18,40,0.3),rgba(97,18,40,0.06));border:2px solid var(--teal);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-family:'Playfair Display',serif;color:var(--navy);transition:transform .3s ease;cursor:default;overflow:visible;}
+.breath-circle-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);font-weight:700;display:block;text-align:center;line-height:1;margin-bottom:12px;}
+.breath-circle-num{font-size:64px;font-weight:400;line-height:1;display:block;text-align:center;}
+.breath-subcue{font-size:16px;color:var(--navy);min-height:24px;font-style:italic;opacity:0;line-height:1.6;max-width:440px;margin-bottom:24px;transition:opacity .4s ease;}
+.breath-subcue.visible{opacity:1;transition:opacity .4s ease;}
+.breath-btn{padding:15px 40px;background:var(--teal);color:white;border:none;border-radius:0;font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;font-weight:500;transition:all .25s;}
+.breath-btn:hover{background:var(--teal-light);transform:translateY(-2px);}
+.breath-rounds{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:14px;min-height:18px;}
+/* breath-circle defined above */
+
+.breath-btn:hover{background:var(--teal-light);transform:translateY(-2px);}
+
+/* ── SERUM ── */
+.serum-layout{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
+.ingredient-item{display:flex;gap:13px;padding:15px 0;border-bottom:1px solid rgba(230,136,199,0.14);align-items:flex-start;}
+.ing-circle{width:30px;height:30px;border-radius:50%;background:var(--teal-pale);border:1px solid rgba(97,18,40,0.28);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;margin-top:2px;}
+.ing-name{font-size:16.8px;font-weight:500;color:var(--navy);display:block;margin-bottom:3px;}
+.ing-note{font-size:18px;color:var(--muted);line-height:1.6;}
+.serum-how{background:var(--off-white);border-radius:0;padding:28px 24px;border:1px solid rgba(230,136,199,0.2);}
+.serum-how h3{font-family:'Playfair Display',serif;font-size:28.8px;color:var(--navy);margin-bottom:20px;}
+.serum-step-row{display:flex;gap:13px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid rgba(230,136,199,0.12);}
+.serum-step-row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.serum-step-num{width:28px;height:28px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:18px;color:var(--gold);flex-shrink:0;font-style:italic;}
+.serum-step-text{font-size:16.8px;color:var(--muted);line-height:1.72;padding-top:3px;}
+
+/* ── ENERGETIC CLEARING ── */
+
+/* meditation player */
+.meditation-card{
+  border:1px solid rgba(230,136,199,0.22);
+  border-radius:0;overflow:hidden;margin-bottom:36px;
+  background:var(--white);
+}
+.meditation-header{
+  padding:28px 28px 20px;
+  background:linear-gradient(135deg,rgba(97,18,40,0.05),rgba(230,136,199,0.05));
+  border-bottom:1px solid rgba(230,136,199,0.12);
+}
+.meditation-label{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--teal);font-weight:500;display:block;margin-bottom:8px;}
+.meditation-title{font-family:'Playfair Display',serif;font-size:33.6px;color:var(--navy);font-weight:400;margin-bottom:10px;}
+.meditation-desc{font-size:16.8px;color:var(--muted);line-height:1.75;max-width:720px;}
+
+.audio-player{
+  padding:22px 28px;
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  border-bottom:1px solid rgba(230,136,199,0.1);
+}
+.ap-play{
+  width:46px;height:46px;border-radius:50%;
+  background:var(--teal);border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;transition:all .25s;
+  box-shadow:0 4px 14px rgba(97,18,40,0.28);
+}
+.ap-play:hover{background:var(--teal-light);transform:scale(1.07);}
+.ap-play svg{width:17px;height:17px;fill:white;margin-left:2px;}
+.ap-play.playing .icon-play{display:none;}
+.ap-play.playing .icon-pause{display:block!important;}
+.ap-play .icon-pause{display:none;}
+
+.ap-info{flex:1;min-width:120px;}
+.ap-status{font-size:16px;letter-spacing:2px;text-transform:uppercase;color:var(--teal);font-weight:500;display:block;margin-bottom:2px;}
+.ap-time{font-size:16px;color:var(--muted);}
+
+.ap-track-wrap{flex:2;min-width:120px;}
+.ap-track{height:4px;background:rgba(230,136,199,0.2);border-radius:0;cursor:pointer;position:relative;margin-bottom:4px;}
+.ap-fill{height:100%;background:linear-gradient(to right,var(--teal),var(--gold));border-radius:0;width:0%;transition:width .4s linear;pointer-events:none;}
+.ap-track-time{font-size:12px;color:var(--muted);letter-spacing:1px;}
+
+.meditation-focus{padding:24px 28px;}
+.meditation-focus-label{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:500;display:block;margin-bottom:14px;}
+.focus-list{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.focus-list li{display:flex;gap:12px;font-size:16.8px;color:var(--text);line-height:1.65;align-items:flex-start;}
+.focus-dot{width:6px;height:6px;border-radius:50%;background:var(--teal);flex-shrink:0;margin-top:7px;}
+
+/* EFT in clearing tab */
+.eft-section-title{
+  font-family:'Playfair Display',serif;
+  font-size:38.4px;font-weight:400;color:var(--navy);
+  margin-bottom:8px;
+}
+.eft-section-sub{font-size:16.8px;color:var(--muted);margin-bottom:32px;line-height:1.7;}
+
+.eft-intro-row{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:40px;align-items:start;}
+.eft-points-card{background:var(--off-white);border:1px solid rgba(230,136,199,0.2);border-radius:0;padding:26px 24px;}
+.eft-points-card h3{font-family:'Playfair Display',serif;font-size:26.4px;color:var(--navy);margin-bottom:16px;}
+.eft-point-list{list-style:none;}
+.eft-point-list li{display:flex;gap:11px;padding:9px 0;border-bottom:1px solid rgba(230,136,199,0.12);font-size:18px;color:var(--text);line-height:1.5;align-items:center;}
+.eft-point-list li:last-child{border-bottom:none;}
+.eft-num{width:24px;height:24px;border-radius:50%;background:var(--teal-pale);border:1px solid rgba(97,18,40,0.28);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--teal);font-weight:600;flex-shrink:0;}
+.eft-point-name{font-weight:500;color:var(--navy);}
+.eft-point-loc{font-size:16px;color:var(--muted);display:block;margin-top:1px;}
+.eft-how-card{background:var(--gold-pale);border:1px solid var(--gold-light);border-radius:0;padding:26px 24px;}
+.eft-how-card h3{font-family:'Playfair Display',serif;font-size:26.4px;color:var(--navy);margin-bottom:16px;}
+.eft-how-step{display:flex;gap:12px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid rgba(230,136,199,0.18);}
+.eft-how-step:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.eft-step-dot{width:20px;height:20px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:12px;color:white;font-weight:600;flex-shrink:0;margin-top:2px;}
+.eft-step-text{font-size:18px;color:#611228;line-height:1.7;}
+.eft-step-text strong{color:var(--navy);}
+
+.eft-scripts-label{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--teal);font-weight:500;margin-bottom:20px;display:block;}
+
+.eft-script-card{border:1px solid rgba(230,136,199,0.2);border-radius:0;overflow:hidden;margin-bottom:12px;background:var(--white);}
+.eft-script-header{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none;transition:background .2s;}
+.eft-script-header:hover{background:rgba(97,18,40,0.04);}
+.eft-script-label{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:500;display:block;margin-bottom:2px;}
+.eft-script-title{font-family:'Playfair Display',serif;font-size:21.6px;color:var(--navy);}
+.eft-toggle{width:24px;height:24px;border-radius:50%;border:1px solid rgba(97,18,40,0.35);display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:18px;flex-shrink:0;transition:all .3s;}
+.eft-script-card.open .eft-toggle{transform:rotate(45deg);background:var(--teal);color:white;border-color:var(--teal);}
+.eft-script-body{display:none;padding:0 20px 24px;border-top:1px solid rgba(97,18,40,0.1);}
+.eft-script-card.open .eft-script-body{display:block;}
+.eft-setup-phrase{margin:16px 0 12px;padding:13px 16px;background:var(--teal-pale);border-left:3px solid var(--teal);border-radius:0;}
+.eft-setup-phrase p{font-size:16.8px;color:var(--navy);line-height:1.7;font-style:italic;}
+.setup-label{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);font-weight:500;margin-bottom:7px;display:block;font-style:normal;}
+.eft-round{margin-top:16px;}
+.eft-round-title{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);font-weight:500;margin-bottom:10px;}
+.eft-point-script{display:flex;gap:11px;padding:9px 0;border-bottom:1px solid rgba(230,136,199,0.1);font-size:16.8px;line-height:1.65;}
+.eft-point-script:last-child{border-bottom:none;}
+.eft-point-tag{font-size:12px;color:var(--teal);font-weight:600;flex-shrink:0;width:24px;padding-top:1px;letter-spacing:1px;}
+.eft-point-words{color:var(--text);font-style:italic;}
+.eft-close-phrase{margin-top:16px;padding:13px 16px;background:var(--gold-pale);border:1px solid rgba(230,136,199,0.3);border-radius:0;font-size:16.8px;color:#611228;line-height:1.7;font-style:italic;}
+
+/* ── BONUS ── */
+.bonus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.bonus-card{padding:24px 20px;border:1px solid rgba(230,136,199,0.2);border-radius:0;transition:all .3s;background:var(--white);position:relative;overflow:hidden;}
+.bonus-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--teal),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.bonus-card:hover{box-shadow:0 12px 30px rgba(97,18,40,0.08);border-color:rgba(97,18,40,0.22);transform:translateY(-4px);}
+.bonus-card:hover::after{transform:scaleX(1);}
+.bonus-emoji{font-size:28.8px;margin-bottom:12px;display:block;}
+.bonus-name{font-family:'Playfair Display',serif;font-size:24px;color:var(--navy);margin-bottom:8px;}
+.bonus-desc{font-size:18px;color:var(--muted);line-height:1.7;}
+
+/* ── FOOTER ── */
+.page-footer{text-align:center;padding:64px 24px;background:linear-gradient(to top,rgba(230,136,199,0.06),transparent);border-top:1px solid rgba(230,136,199,0.2);position:relative;z-index:1;}
+.page-footer p{font-family:'Playfair Display',serif;font-style:italic;font-size:25.2px;color:var(--navy);margin-bottom:11px;}
+.sig{font-size:18px;color:var(--gold);letter-spacing:1px;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .sidebar{width:220px;}
+  .main{padding:40px 36px 80px;}
+  .breath-grid{grid-template-columns:1fr;}
+  .serum-layout{grid-template-columns:1fr;gap:32px;}
+  .bonus-grid{grid-template-columns:1fr 1fr;}
+  .steps-grid{grid-template-columns:1fr;}
+  .eft-intro-row{grid-template-columns:1fr;}
+}
+.mobile-nav{display:none;}
+@media(max-width:600px){
+  .app-shell{flex-direction:column;}
+  .sidebar{display:none;}
+  .mobile-nav{display:block;position:sticky;top:0;z-index:200;background:rgba(255,255,255,0.97);border-bottom:1px solid rgba(230,136,199,0.2);padding:12px 16px;backdrop-filter:blur(12px);}
+  .mobile-nav select{width:100%;padding:13px 16px;font-family:'DM Sans',sans-serif;font-size:17px;font-weight:400;color:var(--navy);background:var(--off-white);border:1px solid rgba(230,136,199,0.4);border-radius:0;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C9A96E' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;cursor:pointer;}
+  .mobile-nav select:focus{outline:none;border-color:var(--teal);}
+  .main{padding:32px 24px 60px;}
+  .bonus-grid{grid-template-columns:1fr;}
+  .steps-grid{grid-template-columns:1fr;}
+  .eft-intro-row{grid-template-columns:1fr;}
+  .serum-layout{grid-template-columns:1fr;gap:32px;}
+  .breath-grid{grid-template-columns:1fr;}
+}
+
+/* ── EFT INTENSITY SCALE ── */
+.eft-scale-block{padding:18px 0 4px;}
+.eft-scale-label{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600;display:block;margin-bottom:12px;}
+.eft-scale-sub{font-size:15px;color:var(--muted);margin-bottom:14px;line-height:1.5;}
+.eft-scale-btns{display:flex;gap:7px;flex-wrap:wrap;}
+.eft-scale-btn{width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(230,136,199,0.4);background:transparent;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--muted);cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;font-weight:400;}
+.eft-scale-btn:hover{border-color:var(--teal);color:var(--teal);}
+.eft-scale-btn.selected-before{background:var(--teal);border-color:var(--teal);color:white;font-weight:600;}
+.eft-scale-btn.selected-after{background:var(--gold);border-color:var(--gold);color:white;font-weight:600;}
+.eft-scale-result{margin-top:14px;padding:12px 16px;background:var(--teal-pale);border-left:3px solid var(--teal);border-radius:0;font-size:15px;color:var(--teal);display:none;line-height:1.6;}
+.eft-scale-result.visible{display:block;}
+.eft-scale-divider{height:1px;background:rgba(230,136,199,0.18);margin:20px 0;}
+body{background:#FDF5F8;}
+.hero{position:relative;overflow:hidden;max-width:none;background:#611228;border-bottom:0;padding:64px 24px 56px;}
+.hero::before{content:'';position:absolute;top:-120px;right:-80px;width:520px;height:520px;background:radial-gradient(circle,rgba(255,255,255,.08) 0%,transparent 70%);}
+.hero::after{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(-45deg,transparent,transparent 40px,rgba(255,255,255,.02) 40px,rgba(255,255,255,.02) 80px);pointer-events:none;}
+.hero>*{position:relative;z-index:1;}
+.hero-eyebrow{display:inline-block;color:#fff;border:1.5px solid rgba(255,255,255,.4);border-radius:30px;padding:8px 18px;font-size:11px;font-weight:600;letter-spacing:3px;}
+.hero-eyebrow::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#f7d480;margin-right:10px;vertical-align:middle;}
+.hero h1{color:#fff;font-weight:800;font-style:italic;text-transform:none;letter-spacing:-1px;font-size:clamp(40px,7vw,64px);}
+.hero h1 em{color:#e688c7;font-weight:800;}
+.hero-sub{color:rgba(255,255,255,.85);max-width:560px;font-size:17px;}
+.panel-intro h2,.eft-section-title{font-weight:700;}
+.timeline-title,.step-title,.breath-name,.bonus-name,.eft-script-title,.serum-how h3,.breath-visual h3{font-weight:700;}
+.panel-intro .label,.timeline-time,.step-label,.breath-tag,.eft-scripts-label,.setup-label,.eft-round-title{color:var(--teal);font-weight:700;}
+.sidebar-label,.eft-script-label,.eft-scale-label{color:var(--teal);}
+.nav-item.active{border-left-width:3px;}
+.step-card,.bonus-card,.breath-card{background:#fff;border-color:rgba(0,0,0,.08);}
+.step-card:hover,.bonus-card:hover,.breath-card:hover{box-shadow:inset 4px 0 0 var(--teal),0 8px 24px rgba(230,136,199,.22);border-color:rgba(0,0,0,.08);}
+.eft-step-dot{background:var(--teal);}
+.eft-scale-btn.selected-after{background:#f7d480;border-color:#f7d480;color:#1A1118;}
+.breath-btn,.cta{background:#f7d480;color:#1A1118;border:none;border-radius:0;font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase;transition:all .25s ease;}
+.breath-btn:hover,.cta:hover{background:#fff;color:#1A1118;transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,0,0,.15);}
+.cta{display:inline-block;margin-top:20px;padding:16px 36px;text-decoration:none;}
+.page-footer{background:#1A1118;border-top:0;padding:72px 24px;}
+.page-footer p{color:#fff;font-weight:700;font-style:italic;font-size:clamp(22px,3.4vw,30px);}
+.sig{font-family:'Caveat',cursive;font-size:30px;color:#f7d480;letter-spacing:0;}
+.mobile-nav select{color:var(--navy);}
+@media(max-width:700px){.app-shell{flex-direction:column;}.sidebar{display:none;}.mobile-nav{display:block;position:sticky;top:0;z-index:200;background:#fff;border-bottom:1px solid rgba(0,0,0,.08);padding:12px 16px;}.main{padding:32px 20px 60px;}.bonus-grid,.steps-grid,.eft-intro-row,.serum-layout,.breath-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="hero-eyebrow">The Aligned Mama Collective</span>
+  <h1>Reset <em>Rituals</em></h1>
+  <p class="hero-sub">For the mom who is one more "Mom?" away from losing it. Twenty minutes, a bowl of ice water, and tapping scripts for the moments that get loud.</p>
+</section>
+
+<div class="mobile-nav"><select id="mobileNavSelect" onchange="navToTab(this.value)"><option value="morning">20-Minute Morning</option><option value="icebath">Ice Face Bath</option><option value="breathing">Breathing</option><option value="serum">Natural Serum</option><option value="clearing">Rage Reset</option><option value="bonus">More Rituals</option></select></div>
+<!-- APP SHELL -->
+<div class="app-shell-wrap">
+<div class="app-shell">
+
+  <!-- LEFT SIDEBAR -->
+  <nav class="sidebar">
+    <span class="sidebar-label">Your Rituals</span>
+    <button class="nav-item active" onclick="showTab('morning',this)"><span class="nav-icon">☀️</span>20-Minute Morning</button>
+    <button class="nav-item" onclick="showTab('icebath',this)"><span class="nav-icon">❄️</span>Ice Face Bath</button>
+    <button class="nav-item" onclick="showTab('breathing',this)"><span class="nav-icon">🌬️</span>Breathing</button>
+    <button class="nav-item" onclick="showTab('serum',this)"><span class="nav-icon">✨</span>Natural Serum</button>
+    <div class="nav-divider"></div>
+    <button class="nav-item" onclick="showTab('clearing',this)"><span class="nav-icon">🌀</span>Rage Reset</button>
+    <div class="nav-divider"></div>
+    <button class="nav-item" onclick="showTab('bonus',this)"><span class="nav-icon">💛</span>More Rituals</button>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- ── MORNING ── -->
+    <div id="panel-morning" class="panel active">
+      <div class="panel-intro">
+        <span class="label">Start Here · 20 Minutes</span>
+        <h2>The 20-Minute Morning</h2>
+        <div class="gold-rule"></div>
+        <p>You do not have an hour. You have the stretch between your alarm and the first "Mom?", and some days that is shorter than twenty minutes. This is the whole routine in order, plus a five-minute version for the mornings that go sideways.</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item"><div class="timeline-dot">💧</div><span class="timeline-time">Minutes 0 to 2</span><p class="timeline-title">Water First</p><p class="timeline-body">Before your phone. A big glass of warm water, with lemon if you have one. Your body went hours without any, and this is the fastest thing you can do for it.</p><span class="timeline-tip">Fill the glass the night before so it is waiting for you.</span></div>
+        <div class="timeline-item"><div class="timeline-dot">☀️</div><span class="timeline-time">Minutes 2 to 5 · Outside</span><p class="timeline-title">Morning Light</p><p class="timeline-body">Step onto the porch or stand at the nearest window. Eyes open, just not at the sun itself. Light first thing helps set your body clock, and it is three minutes of standing still in a quiet house.</p><span class="timeline-tip">Barefoot on the grass if you are feeling brave.</span></div>
+        <div class="timeline-item"><div class="timeline-dot">❄️</div><span class="timeline-time">Minutes 5 to 9</span><p class="timeline-title">Cold Face + Serum</p><p class="timeline-body">Bowl of ice water or the cold tap. Face in for 10 seconds, three rounds. Pat dry, then press in your serum while your skin is still cool. Four minutes that look like skincare and work like a reset button.</p><span class="timeline-tip timeline-tip-link" onclick="navToTab('icebath')">Full ice face bath how-to →</span></div>
+        <div class="timeline-item"><div class="timeline-dot">🌬️</div><span class="timeline-time">Minutes 9 to 12</span><p class="timeline-title">Breathe Before the House Wakes Up</p><p class="timeline-body">Box breathing if you want to feel steady. Lion's breath if you woke up already irritated. Three minutes, and your shoulders come down from your ears.</p><span class="timeline-tip timeline-tip-link" onclick="navToTab('breathing')">Live timer and all four techniques →</span></div>
+        <div class="timeline-item"><div class="timeline-dot">🌀</div><span class="timeline-time">Minutes 12 to 16</span><p class="timeline-title">One Round of Tapping</p><p class="timeline-body">Tap through "I'm about to lose it and I can feel it in my jaw" now, while it is quiet. By 4pm your body has already practiced it.</p><span class="timeline-tip timeline-tip-link" onclick="navToTab('clearing')">Scripts are in the Rage Reset tab →</span></div>
+        <div class="timeline-item"><div class="timeline-dot">📖</div><span class="timeline-time">Minutes 16 to 18</span><p class="timeline-title">One Sentence, Written Down</p><p class="timeline-body">Skip the to-do list. Write one sentence: how do you want to sound when the kids are loud today? Close the notebook.</p><span class="timeline-tip">Then you can check your phone.</span></div>
+        <div class="timeline-item"><div class="timeline-dot">☕</div><span class="timeline-time">Minutes 18 to 20</span><p class="timeline-title">Coffee, Hot, Sitting Down</p><p class="timeline-body">Take the first few sips while it is still hot, in a chair, before anyone needs anything. That counts as part of the routine.</p><span class="timeline-tip">Matcha is a gentler option if coffee makes you jittery.</span></div>
+      </div>
+      <div class="callout" style="margin-top:40px;"><div class="callout-icon">⏱️</div><div class="callout-text"><strong>The five-minute version</strong>Water, three rounds of lion's breath, one sentence. That is the whole morning on a bad day, and it still counts. Kids already up? Do the breath and the sentence in the bathroom with the door shut.</div></div>
+    </div>
+
+    <!-- ── ICE BATH ── -->
+    <div id="panel-icebath" class="panel">
+      <div class="panel-intro"><span class="label">Face + Energy</span><h2>The Morning Ice Face Bath</h2><div class="gold-rule"></div><p>Cold water on your face wakes up your nervous system, reduces puffiness, tightens pores, and tells your body it is go time. Short on time? Three rounds of 10 seconds is enough.</p></div>
+      <div class="steps-grid">
+        <div class="step-card"><span class="step-number">1</span><span class="step-label">Prepare</span><p class="step-title">Fill the Bowl</p><p class="step-desc">Cold water, a generous handful of ice. Add a few drops of rose water or a cucumber slice. Keep it simple, just something that makes your skin wake up.</p></div>
+        <div class="step-card"><span class="step-number">2</span><span class="step-label">Submerge</span><p class="step-title">Face In, 10–15 Seconds</p><p class="step-desc">Take a breath in. Lower your face into the water. Hold 10–15 seconds. Come up. Breathe. Repeat 3–5 times. The first round is always the hardest. By round three you'll wonder why you don't do this every day.</p></div>
+        <div class="step-card"><span class="step-number">3</span><span class="step-label">Pat Dry</span><p class="step-title">Gentle Touch Only</p><p class="step-desc">No rubbing. Press a clean towel gently to your face and let it absorb the moisture. Your face has just been through something, treat it accordingly.</p></div>
+        <div class="step-card"><span class="step-number">4</span><span class="step-label">Seal It In</span><p class="step-title">Serum While Skin Is Cool</p><p class="step-desc">Apply your serum or moisturizer immediately while your skin is still slightly cool. Your pores are tightened and most receptive right now. This is when everything absorbs the best.</p></div>
+      </div>
+      <div class="callout" style="margin-top:26px;"><div class="callout-icon">❄️</div><div class="callout-text"><strong>Why It Works</strong>Cold water triggers the mammalian dive reflex, heart rate slows, blood redistributes, vagus nerve activates. Physiological calm built into seconds. The post-ice glow is real, not imagined.</div></div>
+      <div class="callout callout-teal" style="margin-top:12px;"><div class="callout-icon">✨</div><div class="callout-text"><strong>Optional Additions</strong>Green tea cooled overnight instead of plain water. A drop of peppermint essential oil, keep away from eyes. Aloe vera water for soothing. Rose petals if you're feeling ceremonial, which you should be.</div></div>
+    </div>
+
+    <!-- ── BREATHING ── -->
+    <div id="panel-breathing" class="panel">
+      <div class="panel-intro"><span class="label">Nervous System</span><h2>Breathing Techniques</h2><div class="gold-rule"></div><p>Your breath is the fastest lever you have on your nervous system, and it works in the driveway, the bathroom, or the middle of a math lesson. Tap a technique below to load it into the timer.</p></div>
+      <div class="breath-grid">
+        <div class="breath-card" onclick="selectBreath('478',this)"><span class="breath-tag">Calm + Ground</span><p class="breath-name">4-7-8 Breath</p><span class="breath-pattern">Inhale 4 · Hold 7 · Exhale 8</span><p class="breath-desc">The long exhale does the work. Use it in the driveway before you go back in, after an argument, or at 2am when your brain starts the list.</p></div>
+        <div class="breath-card selected" onclick="selectBreath('box',this)"><span class="breath-tag">Steady + Focus</span><p class="breath-name">Box Breathing</p><span class="breath-pattern">Inhale 4 · Hold 4 · Exhale 4 · Hold 4</span><p class="breath-desc">Equal counts, steady head. Use it in the morning, or at the table when the lesson is going sideways and you can feel your voice getting sharp.</p></div>
+        <div class="breath-card" onclick="selectBreath('lion',this)"><span class="breath-tag">Release + Reset</span><p class="breath-name">Lion's Breath</p><span class="breath-pattern">Deep inhale · Open mouth · Exhale "haaa"</span><p class="breath-desc">In through the nose, mouth wide, tongue out, then a big "haaa". Three rounds. Your jaw and chest let go. It looks ridiculous. Do it anyway, ideally behind a closed door.</p></div>
+        <div class="breath-card" onclick="selectBreath('nostril',this)"><span class="breath-tag">Clarity + Focus</span><p class="breath-name">Alternate Nostril</p><span class="breath-pattern">Right thumb closes right · Inhale left · Switch · Exhale right</span><p class="breath-desc">Use it when your thoughts are scattered, before a big decision, or at the end of a long day. Five minutes.</p></div>
+      </div>
+      <div class="breath-visual">
+        <div class="breath-visual-header">
+          <h3 id="breathTitle">Box Breathing</h3>
+          <p class="breath-visual-sub" id="breathVisualSub">Tap a card above, then press begin.</p>
+          <p class="breath-subcue" id="breathSubcue"></p>
+        </div>
+        <div class="breath-circle-wrap">
+          <span class="breath-circle-label" id="breathInstruction"></span>
+          <div class="breath-circle" id="breathCircle">
+            <span class="breath-circle-num" id="breathNum">●</span>
+          </div>
+        </div>
+        <button class="breath-btn" onclick="startBreath()" id="breathBtn">Begin Box Breathing</button>
+        <p class="breath-rounds" id="breathRounds"></p>
+      </div>
+    </div>
+
+    <!-- ── SERUM ── -->
+    <div id="panel-serum" class="panel">
+      <div class="panel-intro"><span class="label">Natural Skincare</span><h2>The Natural Face Serum</h2><div class="gold-rule"></div><p>A few drops of the right oils does more than a full shelf of synthetic products. Two simple DIY recipes. A few ingredients, no fancy equipment, and something your skin recognizes.</p></div>
+
+      <div style="display:flex;gap:13px;align-items:flex-start;background:#FFFFFF;border:1px solid rgba(230,136,199,0.25);border-left:3px solid var(--gold);border-radius:0;padding:18px 22px;margin-bottom:36px;">
+        <span style="font-size:18px;flex-shrink:0;margin-top:1px;">🌸</span>
+        <p style="font-size:16px;color:var(--muted);line-height:1.75;"><strong style="color:var(--navy);font-weight:500;display:block;margin-bottom:4px;">Before you start</strong>Everyone's skin is different. Please patch test on a small area before applying anything fully, and introduce new ingredients one at a time so you know what your skin responds to. This is a DIY recipe, not medical or dermatological advice.</p>
+      </div>
+
+      <!-- HA SERUM, FIRST -->
+      <div style="border:1px solid rgba(230,136,199,0.22);border-radius:0;overflow:hidden;background:var(--white);">
+        <div style="padding:28px 28px 20px;background:linear-gradient(135deg,rgba(230,136,199,0.06),rgba(97,18,40,0.04));border-bottom:1px solid rgba(230,136,199,0.12);">
+          <span style="font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--teal);font-weight:500;display:block;margin-bottom:8px;">DIY · Layer One</span>
+          <p style="font-family:'Playfair Display',serif;font-size:28px;color:var(--navy);font-weight:400;margin-bottom:10px;">The Hyaluronic Acid Serum</p>
+          <p style="font-size:17px;color:var(--muted);line-height:1.75;max-width:760px;">Hyaluronic acid is the ingredient doing the work in a lot of pricey serums. The DIY version takes five minutes to make and goes on your face, neck, hands, and hair.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr;gap:0;border-bottom:1px solid rgba(230,136,199,0.1);">
+          <div style="padding:24px 28px;">
+            <p style="font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--teal);font-weight:500;margin-bottom:16px;">What Goes In It</p>
+            <div style="display:flex;gap:13px;padding:13px 0;border-bottom:1px solid rgba(230,136,199,0.12);align-items:flex-start;">
+              <div style="width:30px;height:30px;border-radius:50%;background:var(--teal-pale);border:1px solid rgba(97,18,40,0.28);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">💧</div>
+              <div><span style="font-size:17px;font-weight:500;color:var(--navy);display:block;margin-bottom:3px;">Distilled or Filtered Water</span><span style="font-size:16px;color:var(--muted);line-height:1.6;">The base. Use distilled if you can, it keeps the serum fresh longer. About 1 cup.</span></div>
+            </div>
+            <div style="display:flex;gap:13px;padding:13px 0;border-bottom:1px solid rgba(230,136,199,0.12);align-items:flex-start;">
+              <div style="width:30px;height:30px;border-radius:50%;background:var(--teal-pale);border:1px solid rgba(97,18,40,0.28);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">🌸</div>
+              <div><span style="font-size:17px;font-weight:500;color:var(--navy);display:block;margin-bottom:3px;">Rose Water</span><span style="font-size:16px;color:var(--muted);line-height:1.6;">Anti-inflammatory, toning, smells divine. About ¼ cup.</span></div>
+            </div>
+            <div style="display:flex;gap:13px;padding:13px 0;border-bottom:1px solid rgba(230,136,199,0.12);align-items:flex-start;">
+              <div style="width:30px;height:30px;border-radius:50%;background:var(--teal-pale);border:1px solid rgba(97,18,40,0.28);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">🌿</div>
+              <div><span style="font-size:17px;font-weight:500;color:var(--navy);display:block;margin-bottom:3px;">Witch Hazel</span><span style="font-size:16px;color:var(--muted);line-height:1.6;">Tightens pores, controls oil, helps the serum absorb beautifully. About 2 tablespoons.</span></div>
+            </div>
+            <div style="display:flex;gap:13px;padding:13px 0;align-items:flex-start;">
+              <div style="width:30px;height:30px;border-radius:50%;background:var(--gold-pale);border:1px solid rgba(230,136,199,0.3);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">✨</div>
+              <div><span style="font-size:17px;font-weight:500;color:var(--navy);display:block;margin-bottom:3px;">Hyaluronic Acid Powder</span><span style="font-size:16px;color:var(--muted);line-height:1.6;">The star. Holds up to 1,000x its weight in water. Start with ¼ teaspoon and adjust to your preferred consistency.</span></div>
+            </div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;">
+          <div style="padding:24px 28px;border-right:1px solid rgba(230,136,199,0.1);">
+            <p style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);font-weight:500;margin-bottom:16px;">How to Make It</p>
+            <div style="display:flex;gap:12px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid rgba(230,136,199,0.1);">
+              <div style="width:26px;height:26px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:17px;color:var(--gold);flex-shrink:0;font-style:italic;">1</div>
+              <p style="font-size:17px;color:var(--muted);line-height:1.7;padding-top:3px;">Combine water and rose water in a clean glass bottle or jar.</p>
+            </div>
+            <div style="display:flex;gap:12px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid rgba(230,136,199,0.1);">
+              <div style="width:26px;height:26px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:17px;color:var(--gold);flex-shrink:0;font-style:italic;">2</div>
+              <p style="font-size:17px;color:var(--muted);line-height:1.7;padding-top:3px;">Slowly sprinkle the HA powder over the liquid while stirring. It will look clumpy at first, that's completely normal. Stir as best you can, then put the lid on and place it in the fridge.</p>
+            </div>
+            <div style="display:flex;gap:12px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid rgba(230,136,199,0.1);">
+              <div style="width:26px;height:26px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:17px;color:var(--gold);flex-shrink:0;font-style:italic;">3</div>
+              <p style="font-size:17px;color:var(--muted);line-height:1.7;padding-top:3px;">After 4 hours in the fridge, take it out and stir again. The clumps will have dissolved beautifully, the cold does the work for you. Add the witch hazel and stir to combine.</p>
+            </div>
+            <div style="display:flex;gap:12px;">
+              <div style="width:26px;height:26px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:17px;color:var(--gold);flex-shrink:0;font-style:italic;">4</div>
+              <p style="font-size:17px;color:var(--muted);line-height:1.7;padding-top:3px;">Give it a final stir, slightly gel-like but still fluid. Pour into a pump or spray bottle. Always keep it in the fridge. Take it out for morning and night application, then put it straight back. Make a fresh batch every two weeks.</p>
+            </div>
+          </div>
+          <div style="padding:24px 28px;">
+            <p style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);font-weight:500;margin-bottom:16px;">How to Use It</p>
+            <div style="display:flex;gap:12px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid rgba(230,136,199,0.1);">
+              <div style="width:26px;height:26px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:17px;color:var(--gold);flex-shrink:0;font-style:italic;">1</div>
+              <p style="font-size:17px;color:var(--muted);line-height:1.7;padding-top:3px;">Apply to damp skin, face, neck, and hands. HA works by pulling moisture from the air into your skin, so it needs dampness to work with.</p>
+            </div>
+            <div style="display:flex;gap:12px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid rgba(230,136,199,0.1);">
+              <div style="width:26px;height:26px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:17px;color:var(--gold);flex-shrink:0;font-style:italic;">2</div>
+              <p style="font-size:17px;color:var(--muted);line-height:1.7;padding-top:3px;">Apply to damp hair every time, not dry. HA seals the moisture already in your hair. Focus on the ends and mid-lengths. No weighing down, no residue, just sealed, hydrated hair.</p>
+            </div>
+            <div style="display:flex;gap:12px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid rgba(230,136,199,0.1);">
+              <div style="width:26px;height:26px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:17px;color:var(--gold);flex-shrink:0;font-style:italic;">3</div>
+              <p style="font-size:17px;color:var(--muted);line-height:1.7;padding-top:3px;">Pat in gently, don't rub. Follow with your oil serum or moisturizer to lock the hydration in.</p>
+            </div>
+            <div style="display:flex;gap:12px;">
+              <div style="width:26px;height:26px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:17px;color:var(--gold);flex-shrink:0;font-style:italic;">4</div>
+              <p style="font-size:17px;color:var(--muted);line-height:1.7;padding-top:3px;">Use morning and evening. After your ice face bath is the perfect moment, your skin is cool, clear, and ready to absorb.</p>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+
+      <!-- DIVIDER -->
+      <div style="display:flex;align-items:center;gap:16px;margin:48px 0 40px;">
+        <div style="flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(230,136,199,0.35),transparent);"></div>
+        <span style="font-size:18px;">✦</span>
+        <div style="flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(230,136,199,0.35),transparent);"></div>
+      </div>
+
+      <!-- OIL SERUM, SECOND -->
+      <div style="margin-bottom:8px;">
+        <span style="font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--teal);font-weight:500;display:block;margin-bottom:6px;">DIY · Layer Two</span>
+        <p style="font-family:'Playfair Display',serif;font-size:28px;color:var(--navy);font-weight:400;margin-bottom:10px;">The Natural Oil Serum</p>
+        <p style="font-size:17px;color:var(--muted);line-height:1.75;max-width:580px;margin-bottom:28px;">Layer this on top, always after the HA serum and never in place of it. The oils seal everything in and give your skin that deep nourishment that no water-based product can.</p>
+      </div>
+      <div class="serum-layout">
+        <div>
+          <p style="font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--teal);font-weight:500;margin-bottom:20px;">What Goes In It</p>
+          <div class="ingredient-item"><div class="ing-circle">🌹</div><div><span class="ing-name">Rosehip Seed Oil</span><span class="ing-note">The base. Rich in vitamins A and C. Regenerates skin, fades hyperpigmentation, doesn't clog pores. 15–20 drops.</span></div></div>
+          <div class="ingredient-item"><div class="ing-circle">🌿</div><div><span class="ing-name">Jojoba Oil</span><span class="ing-note">Closest oil to your skin's own sebum. Balances oil production. Works for every skin type. 10 drops.</span></div></div>
+          <div class="ingredient-item"><div class="ing-circle">🌲</div><div><span class="ing-name">Frankincense Essential Oil</span><span class="ing-note">Anti-inflammatory and deeply nourishing. Reduces fine lines. Known to elevate your frequency. 3 drops.</span></div></div>
+          <div class="ingredient-item"><div class="ing-circle">🌸</div><div><span class="ing-name">Rose Essential Oil</span><span class="ing-note">For moisture, glow, and a frequency that genuinely makes you feel something good. 2 drops.</span></div></div>
+          <div class="ingredient-item"><div class="ing-circle">🌻</div><div><span class="ing-name">Vitamin E Oil</span><span class="ing-note">Antioxidant protection and natural preservative. Extends the shelf life of your blend. 3–4 drops.</span></div></div>
+          <div class="callout" style="margin-top:22px;"><div class="callout-icon">✨</div><div class="callout-text"><strong>Optional add-in</strong>A tiny drop of ylang ylang is a popular extra. Test new additions one at a time so you know what your skin loves.</div></div>
+        </div>
+        <div class="serum-how">
+          <h3>How to Make + Use It</h3>
+          <div class="serum-step-row"><div class="serum-step-num">1</div><p class="serum-step-text">Combine oils in a 1oz amber glass dropper bottle. Roll gently to blend, don't shake.</p></div>
+          <div class="serum-step-row"><div class="serum-step-num">2</div><p class="serum-step-text">Apply 3–4 drops to clean, slightly damp skin after your HA serum. Press in with your palms, don't rub.</p></div>
+          <div class="serum-step-row"><div class="serum-step-num">3</div><p class="serum-step-text">Use upward, circular motions for 60 seconds, a mini facial massage that boosts circulation and moves lymph.</p></div>
+          <div class="serum-step-row"><div class="serum-step-num">4</div><p class="serum-step-text">Store away from light and heat. Shelf life 6–12 months. If it starts to smell off, make a fresh batch.</p></div>
+          <div style="margin-top:20px;padding:16px 18px;background:var(--teal-pale);border-radius:0;border:1px solid rgba(97,18,40,0.18);"><p style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);font-weight:500;margin-bottom:8px;">You'll Need</p><p style="font-size:16px;color:var(--muted);line-height:1.7;">1oz amber glass dropper bottle · Small funnel (optional) · All ingredients at most health food stores or online.</p></div>
+        </div>
+      </div>
+    </div>
+
+        <!-- ── ENERGETIC CLEARING ── -->
+    <div id="panel-clearing" class="panel">
+      <div class="panel-intro">
+        <span class="label">Rage · Repair · Reset</span><h2>Rage Reset</h2>
+        <div class="gold-rule"></div>
+        <p>Anger is information. These scripts help you move it through your body before it lands on your kids, and clean up after it if it already did. Pick the one that matches the moment you are in.</p>
+      </div>
+
+      <!-- EFT SECTION -->
+      <div>
+        <p class="eft-section-title">Tapping for the Rage</p>
+        <p class="eft-section-sub">Use these when the anger is rising, or after it already went off and you are sitting in the shame. Tapping moves the feeling out of your head and through your body. Do it in the bathroom with the door locked or in the car before you walk back in.</p>
+
+        <div class="eft-intro-row">
+          <div class="eft-points-card">
+            <h3>The Tapping Points</h3>
+            <ul class="eft-point-list">
+              <li><div class="eft-num">KC</div><div><span class="eft-point-name">Karate Chop</span><span class="eft-point-loc">Side of hand, below the pinky</span></div></li>
+              <li><div class="eft-num">EB</div><div><span class="eft-point-name">Eyebrow</span><span class="eft-point-loc">Inside corner, where brow begins</span></div></li>
+              <li><div class="eft-num">SE</div><div><span class="eft-point-name">Side of Eye</span><span class="eft-point-loc">Outer corner, on the bone</span></div></li>
+              <li><div class="eft-num">UE</div><div><span class="eft-point-name">Under Eye</span><span class="eft-point-loc">Directly below pupil, on cheekbone</span></div></li>
+              <li><div class="eft-num">UN</div><div><span class="eft-point-name">Under Nose</span><span class="eft-point-loc">Between nose and upper lip</span></div></li>
+              <li><div class="eft-num">CH</div><div><span class="eft-point-name">Chin</span><span class="eft-point-loc">Crease between lower lip and chin</span></div></li>
+              <li><div class="eft-num">CB</div><div><span class="eft-point-name">Collarbone</span><span class="eft-point-loc">Below collarbone, beside sternum</span></div></li>
+              <li><div class="eft-num">UA</div><div><span class="eft-point-name">Under Arm</span><span class="eft-point-loc">About 4 inches below armpit</span></div></li>
+              <li><div class="eft-num">TH</div><div><span class="eft-point-name">Top of Head</span><span class="eft-point-loc">Crown of the head</span></div></li>
+            </ul>
+          </div>
+          <div class="eft-how-card">
+            <h3>How to Tap</h3>
+            <div class="eft-how-step"><div class="eft-step-dot">1</div><p class="eft-step-text"><strong>Identify the feeling.</strong> Rate the intensity 0–10. Check back at the end.</p></div>
+            <div class="eft-how-step"><div class="eft-step-dot">2</div><p class="eft-step-text"><strong>Setup phrase.</strong> Tap the Karate Chop point and repeat three times. Names the feeling without judging it.</p></div>
+            <div class="eft-how-step"><div class="eft-step-dot">3</div><p class="eft-step-text"><strong>Tap through the points.</strong> 2–4 fingertips. Tap 5–7 times per point while saying the words out loud.</p></div>
+            <div class="eft-how-step"><div class="eft-step-dot">4</div><p class="eft-step-text"><strong>The shift round.</strong> Tap through again with new language, moving from the block toward what's possible.</p></div>
+            <div class="eft-how-step"><div class="eft-step-dot">5</div><p class="eft-step-text"><strong>Check the number.</strong> Dropping from a 7 to a 4 in one round is real progress.</p></div>
+          </div>
+        </div>
+
+        <span class="eft-scripts-label">Tapping Scripts</span>
+
+        <div class="eft-script-card" id="eft1">
+          <div class="eft-script-header" onclick="toggleEft('eft1')"><div><span class="eft-script-label">The Moment</span><p class="eft-script-title">I just lost it on my kids and now I feel sick about it</p></div><div class="eft-toggle">+</div></div>
+          <div class="eft-script-body">
+            <div class="eft-scale-block"><span class="eft-scale-label">Rate your intensity before tapping</span><p class="eft-scale-sub">How strong is this feeling right now? 0 = nothing, 10 = overwhelming.</p><div class="eft-scale-btns" id="scale-eft1-before"><button class="eft-scale-btn" onclick="setScale('eft1','before',0,this)">0</button><button class="eft-scale-btn" onclick="setScale('eft1','before',1,this)">1</button><button class="eft-scale-btn" onclick="setScale('eft1','before',2,this)">2</button><button class="eft-scale-btn" onclick="setScale('eft1','before',3,this)">3</button><button class="eft-scale-btn" onclick="setScale('eft1','before',4,this)">4</button><button class="eft-scale-btn" onclick="setScale('eft1','before',5,this)">5</button><button class="eft-scale-btn" onclick="setScale('eft1','before',6,this)">6</button><button class="eft-scale-btn" onclick="setScale('eft1','before',7,this)">7</button><button class="eft-scale-btn" onclick="setScale('eft1','before',8,this)">8</button><button class="eft-scale-btn" onclick="setScale('eft1','before',9,this)">9</button><button class="eft-scale-btn" onclick="setScale('eft1','before',10,this)">10</button></div><div class="eft-scale-result" id="scale-result-eft1-before"></div></div>
+            <div class="eft-scale-divider"></div>
+            <div class="eft-setup-phrase"><span class="setup-label">Setup Phrase: tap Karate Chop, repeat 3×</span><p>"Even though I just yelled at my kids and I can't stop seeing their faces, and I feel sick about it, I deeply and completely accept myself and I'm staying on my own side right now."</p></div>
+            <div class="eft-round"><p class="eft-round-title">Round 1: The Truth</p><div class="eft-point-script"><span class="eft-point-tag">EB</span><span class="eft-point-words">I yelled. I heard my own voice and it didn't sound like me.</span></div><div class="eft-point-script"><span class="eft-point-tag">SE</span><span class="eft-point-words">It was the third time I asked, and something in me snapped.</span></div><div class="eft-point-script"><span class="eft-point-tag">UE</span><span class="eft-point-words">I can still see their faces. I want to crawl out of my skin.</span></div><div class="eft-point-script"><span class="eft-point-tag">UN</span><span class="eft-point-words">Part of me is still angry, and that part is allowed to be here.</span></div><div class="eft-point-script"><span class="eft-point-tag">CH</span><span class="eft-point-words">I'm scared I'm wrecking them. I'm scared I'm turning into someone I swore I wouldn't be.</span></div><div class="eft-point-script"><span class="eft-point-tag">CB</span><span class="eft-point-words">I was running on no sleep and no break, with nobody to hand this to.</span></div><div class="eft-point-script"><span class="eft-point-tag">UA</span><span class="eft-point-words">The anger was real. The yelling was not okay. Both of those are true.</span></div><div class="eft-point-script"><span class="eft-point-tag">TH</span><span class="eft-point-words">I can feel all of this and still be a good mother who messed up.</span></div></div>
+            <div class="eft-round" style="margin-top:16px;"><p class="eft-round-title">Round 2: The Shift</p><div class="eft-point-script"><span class="eft-point-tag">EB</span><span class="eft-point-words">One loud moment doesn't cancel every quiet one.</span></div><div class="eft-point-script"><span class="eft-point-tag">SE</span><span class="eft-point-words">I can go back to them. Repair is part of the job.</span></div><div class="eft-point-script"><span class="eft-point-tag">UE</span><span class="eft-point-words">"I lost it, and I'm sorry. It wasn't about you." I can say that.</span></div><div class="eft-point-script"><span class="eft-point-tag">UN</span><span class="eft-point-words">My kids need a mother who comes back more than a mother who never cracks.</span></div><div class="eft-point-script"><span class="eft-point-tag">CH</span><span class="eft-point-words">I can put the shame down. It was never going to make me calmer.</span></div><div class="eft-point-script"><span class="eft-point-tag">CB</span><span class="eft-point-words">What I needed at 3pm was a break, and I can start asking for one.</span></div><div class="eft-point-script"><span class="eft-point-tag">UA</span><span class="eft-point-words">My body is coming down. My jaw is unclenching.</span></div><div class="eft-point-script"><span class="eft-point-tag">TH</span><span class="eft-point-words">I'm a mom who is learning, and I'm learning right now.</span></div></div>
+            <div class="eft-scale-block"><span class="eft-scale-label">Rate your intensity now</span><p class="eft-scale-sub">Check in. Where are you now compared to where you started?</p><div class="eft-scale-btns" id="scale-eft1-after"><button class="eft-scale-btn" onclick="setScale('eft1','after',0,this)">0</button><button class="eft-scale-btn" onclick="setScale('eft1','after',1,this)">1</button><button class="eft-scale-btn" onclick="setScale('eft1','after',2,this)">2</button><button class="eft-scale-btn" onclick="setScale('eft1','after',3,this)">3</button><button class="eft-scale-btn" onclick="setScale('eft1','after',4,this)">4</button><button class="eft-scale-btn" onclick="setScale('eft1','after',5,this)">5</button><button class="eft-scale-btn" onclick="setScale('eft1','after',6,this)">6</button><button class="eft-scale-btn" onclick="setScale('eft1','after',7,this)">7</button><button class="eft-scale-btn" onclick="setScale('eft1','after',8,this)">8</button><button class="eft-scale-btn" onclick="setScale('eft1','after',9,this)">9</button><button class="eft-scale-btn" onclick="setScale('eft1','after',10,this)">10</button></div><div class="eft-scale-result" id="scale-result-eft1-after"></div></div>
+            <div class="eft-scale-divider"></div>
+            <div class="eft-close-phrase">"I release the idea that a good mother never loses her temper. I take responsibility, I repair, and I keep breaking this cycle one day at a time. I'm still the right mom for these kids."</div>
+          </div>
+        </div>
+
+        <div class="eft-script-card" id="eft2">
+          <div class="eft-script-header" onclick="toggleEft('eft2')"><div><span class="eft-script-label">The Moment</span><p class="eft-script-title">I'm about to lose it and I can feel it in my jaw</p></div><div class="eft-toggle">+</div></div>
+          <div class="eft-script-body">
+            <div class="eft-scale-block"><span class="eft-scale-label">Rate your intensity before tapping</span><p class="eft-scale-sub">How strong is this feeling right now? 0 = nothing, 10 = overwhelming.</p><div class="eft-scale-btns" id="scale-eft2-before"><button class="eft-scale-btn" onclick="setScale('eft2','before',0,this)">0</button><button class="eft-scale-btn" onclick="setScale('eft2','before',1,this)">1</button><button class="eft-scale-btn" onclick="setScale('eft2','before',2,this)">2</button><button class="eft-scale-btn" onclick="setScale('eft2','before',3,this)">3</button><button class="eft-scale-btn" onclick="setScale('eft2','before',4,this)">4</button><button class="eft-scale-btn" onclick="setScale('eft2','before',5,this)">5</button><button class="eft-scale-btn" onclick="setScale('eft2','before',6,this)">6</button><button class="eft-scale-btn" onclick="setScale('eft2','before',7,this)">7</button><button class="eft-scale-btn" onclick="setScale('eft2','before',8,this)">8</button><button class="eft-scale-btn" onclick="setScale('eft2','before',9,this)">9</button><button class="eft-scale-btn" onclick="setScale('eft2','before',10,this)">10</button></div><div class="eft-scale-result" id="scale-result-eft2-before"></div></div>
+            <div class="eft-scale-divider"></div>
+            <div class="eft-setup-phrase"><span class="setup-label">Setup Phrase: tap Karate Chop, repeat 3×</span><p>"Even though my jaw is tight and my chest is hot and the next "Mom" might send me through the roof, I deeply and completely accept myself, and I'm taking a minute before I speak."</p></div>
+            <div class="eft-round"><p class="eft-round-title">Round 1: The Truth</p><div class="eft-point-script"><span class="eft-point-tag">EB</span><span class="eft-point-words">My body knew before I did. My jaw is tight and my hands are hot.</span></div><div class="eft-point-script"><span class="eft-point-tag">SE</span><span class="eft-point-words">Someone just said "Mom" again and my whole body flinched.</span></div><div class="eft-point-script"><span class="eft-point-tag">UE</span><span class="eft-point-words">I'm touched out. I have nothing left to give anyone.</span></div><div class="eft-point-script"><span class="eft-point-tag">UN</span><span class="eft-point-words">Nobody has asked what I need today, and I haven't either.</span></div><div class="eft-point-script"><span class="eft-point-tag">CH</span><span class="eft-point-words">This anger is information. It's telling me I'm past my limit.</span></div><div class="eft-point-script"><span class="eft-point-tag">CB</span><span class="eft-point-words">I don't have to explode and I don't have to swallow it.</span></div><div class="eft-point-script"><span class="eft-point-tag">UA</span><span class="eft-point-words">I'm allowed to say "I need two minutes" and walk out of the room.</span></div><div class="eft-point-script"><span class="eft-point-tag">TH</span><span class="eft-point-words">I can feel this and still keep my voice down.</span></div></div>
+            <div class="eft-round" style="margin-top:16px;"><p class="eft-round-title">Round 2: The Shift</p><div class="eft-point-script"><span class="eft-point-tag">EB</span><span class="eft-point-words">I'm taking one slow breath before I answer.</span></div><div class="eft-point-script"><span class="eft-point-tag">SE</span><span class="eft-point-words">My kids are okay. I have a minute.</span></div><div class="eft-point-script"><span class="eft-point-tag">UE</span><span class="eft-point-words">My shoulders can drop an inch.</span></div><div class="eft-point-script"><span class="eft-point-tag">UN</span><span class="eft-point-words">I can say what's true in a calm voice: "I'm overwhelmed and I need a minute."</span></div><div class="eft-point-script"><span class="eft-point-tag">CH</span><span class="eft-point-words">My limit is a real limit, and honoring it is how I stay kind.</span></div><div class="eft-point-script"><span class="eft-point-tag">CB</span><span class="eft-point-words">I'm bringing my body back down, one tap at a time.</span></div><div class="eft-point-script"><span class="eft-point-tag">UA</span><span class="eft-point-words">I can walk back into the room when I'm ready.</span></div><div class="eft-point-script"><span class="eft-point-tag">TH</span><span class="eft-point-words">I'm in charge of me, and that's enough for this moment.</span></div></div>
+            <div class="eft-scale-block"><span class="eft-scale-label">Rate your intensity now</span><p class="eft-scale-sub">Check in. Where are you now compared to where you started?</p><div class="eft-scale-btns" id="scale-eft2-after"><button class="eft-scale-btn" onclick="setScale('eft2','after',0,this)">0</button><button class="eft-scale-btn" onclick="setScale('eft2','after',1,this)">1</button><button class="eft-scale-btn" onclick="setScale('eft2','after',2,this)">2</button><button class="eft-scale-btn" onclick="setScale('eft2','after',3,this)">3</button><button class="eft-scale-btn" onclick="setScale('eft2','after',4,this)">4</button><button class="eft-scale-btn" onclick="setScale('eft2','after',5,this)">5</button><button class="eft-scale-btn" onclick="setScale('eft2','after',6,this)">6</button><button class="eft-scale-btn" onclick="setScale('eft2','after',7,this)">7</button><button class="eft-scale-btn" onclick="setScale('eft2','after',8,this)">8</button><button class="eft-scale-btn" onclick="setScale('eft2','after',9,this)">9</button><button class="eft-scale-btn" onclick="setScale('eft2','after',10,this)">10</button></div><div class="eft-scale-result" id="scale-result-eft2-after"></div></div>
+            <div class="eft-scale-divider"></div>
+            <div class="eft-close-phrase">"My anger is telling me something true. I listen to it without handing it to my kids. I take what I need, and then I come back."</div>
+          </div>
+        </div>
+
+        <div class="eft-script-card" id="eft3">
+          <div class="eft-script-header" onclick="toggleEft('eft3')"><div><span class="eft-script-label">The Moment</span><p class="eft-script-title">I just heard my mother's voice come out of my mouth</p></div><div class="eft-toggle">+</div></div>
+          <div class="eft-script-body">
+            <div class="eft-scale-block"><span class="eft-scale-label">Rate your intensity before tapping</span><p class="eft-scale-sub">How strong is this feeling right now? 0 = nothing, 10 = overwhelming.</p><div class="eft-scale-btns" id="scale-eft3-before"><button class="eft-scale-btn" onclick="setScale('eft3','before',0,this)">0</button><button class="eft-scale-btn" onclick="setScale('eft3','before',1,this)">1</button><button class="eft-scale-btn" onclick="setScale('eft3','before',2,this)">2</button><button class="eft-scale-btn" onclick="setScale('eft3','before',3,this)">3</button><button class="eft-scale-btn" onclick="setScale('eft3','before',4,this)">4</button><button class="eft-scale-btn" onclick="setScale('eft3','before',5,this)">5</button><button class="eft-scale-btn" onclick="setScale('eft3','before',6,this)">6</button><button class="eft-scale-btn" onclick="setScale('eft3','before',7,this)">7</button><button class="eft-scale-btn" onclick="setScale('eft3','before',8,this)">8</button><button class="eft-scale-btn" onclick="setScale('eft3','before',9,this)">9</button><button class="eft-scale-btn" onclick="setScale('eft3','before',10,this)">10</button></div><div class="eft-scale-result" id="scale-result-eft3-before"></div></div>
+            <div class="eft-scale-divider"></div>
+            <div class="eft-setup-phrase"><span class="setup-label">Setup Phrase: tap Karate Chop, repeat 3×</span><p>"Even though I just heard her words come out of my mouth, and it scares me how much I sound like her, I deeply and completely accept myself, and I'm choosing differently."</p></div>
+            <div class="eft-round"><p class="eft-round-title">Round 1: The Truth</p><div class="eft-point-script"><span class="eft-point-tag">EB</span><span class="eft-point-words">I heard it come out of my mouth. Her tone. Her words.</span></div><div class="eft-point-script"><span class="eft-point-tag">SE</span><span class="eft-point-words">I swore I would never talk to my kids like that.</span></div><div class="eft-point-script"><span class="eft-point-tag">UE</span><span class="eft-point-words">I learned how anger works in a house a long time ago, and nobody showed me another way.</span></div><div class="eft-point-script"><span class="eft-point-tag">UN</span><span class="eft-point-words">When I'm stressed, I go straight back to what I know.</span></div><div class="eft-point-script"><span class="eft-point-tag">CH</span><span class="eft-point-words">I'm ashamed, and I'm also angry that I was handed this.</span></div><div class="eft-point-script"><span class="eft-point-tag">CB</span><span class="eft-point-words">She did what she knew. I'm allowed to know more.</span></div><div class="eft-point-script"><span class="eft-point-tag">UA</span><span class="eft-point-words">Breaking a cycle is slow and messy, and it happens in real time in front of my kids.</span></div><div class="eft-point-script"><span class="eft-point-tag">TH</span><span class="eft-point-words">Noticing it means the pattern is already loosening.</span></div></div>
+            <div class="eft-round" style="margin-top:16px;"><p class="eft-round-title">Round 2: The Shift</p><div class="eft-point-script"><span class="eft-point-tag">EB</span><span class="eft-point-words">I'm the one in my family who stopped to look at this.</span></div><div class="eft-point-script"><span class="eft-point-tag">SE</span><span class="eft-point-words">Every time I pause, I'm doing something nobody did for me.</span></div><div class="eft-point-script"><span class="eft-point-tag">UE</span><span class="eft-point-words">I can give my kids what I needed while I'm still learning to give it to myself.</span></div><div class="eft-point-script"><span class="eft-point-tag">UN</span><span class="eft-point-words">I don't have to be perfect to be different.</span></div><div class="eft-point-script"><span class="eft-point-tag">CH</span><span class="eft-point-words">I can feel the old pattern rising and choose a new sentence.</span></div><div class="eft-point-script"><span class="eft-point-tag">CB</span><span class="eft-point-words">What was handed to me stops with me, a little more each day.</span></div><div class="eft-point-script"><span class="eft-point-tag">UA</span><span class="eft-point-words">I'm allowed to be proud of every repair.</span></div><div class="eft-point-script"><span class="eft-point-tag">TH</span><span class="eft-point-words">I'm raising these kids with my eyes open.</span></div></div>
+            <div class="eft-scale-block"><span class="eft-scale-label">Rate your intensity now</span><p class="eft-scale-sub">Check in. Where are you now compared to where you started?</p><div class="eft-scale-btns" id="scale-eft3-after"><button class="eft-scale-btn" onclick="setScale('eft3','after',0,this)">0</button><button class="eft-scale-btn" onclick="setScale('eft3','after',1,this)">1</button><button class="eft-scale-btn" onclick="setScale('eft3','after',2,this)">2</button><button class="eft-scale-btn" onclick="setScale('eft3','after',3,this)">3</button><button class="eft-scale-btn" onclick="setScale('eft3','after',4,this)">4</button><button class="eft-scale-btn" onclick="setScale('eft3','after',5,this)">5</button><button class="eft-scale-btn" onclick="setScale('eft3','after',6,this)">6</button><button class="eft-scale-btn" onclick="setScale('eft3','after',7,this)">7</button><button class="eft-scale-btn" onclick="setScale('eft3','after',8,this)">8</button><button class="eft-scale-btn" onclick="setScale('eft3','after',9,this)">9</button><button class="eft-scale-btn" onclick="setScale('eft3','after',10,this)">10</button></div><div class="eft-scale-result" id="scale-result-eft3-after"></div></div>
+            <div class="eft-scale-divider"></div>
+            <div class="eft-close-phrase">"I honor where I came from and I'm writing something new. I pause, I repair, and I choose again. The cycle ends in this house."</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-teal" style="margin-top:32px;"><div class="callout-icon">🌀</div><div class="callout-text"><strong>When to Use This Tab</strong>Tap first, talk second. Two minutes in the bathroom with the door shut is a legitimate parenting strategy, and it works better than trying to think your way calm while someone is yelling your name.</div></div>
+    </div>
+
+    <!-- ── BONUS ── -->
+    <div id="panel-bonus" class="panel">
+      <div class="panel-intro"><span class="label">More Practices</span><h2>Extra Rituals Worth Keeping</h2><div class="gold-rule"></div><p>You do not need all of these. Find the part of your day that falls apart and pick the one ritual that fits there.</p></div>
+      <div class="bonus-grid">
+        <div class="bonus-card"><span class="bonus-emoji">🚗</span><p class="bonus-name">The Driveway Minute</p><p class="bonus-desc">Park, turn the engine off, and sit for sixty seconds before you go back in. Three slow breaths. Nobody will notice, and you will walk in different.</p></div>
+        <div class="bonus-card"><span class="bonus-emoji">🚿</span><p class="bonus-name">The Bathroom Tap</p><p class="bonus-desc">Lock the door, tap the side of your hand, and say what is true out loud: "I am done for today and I still love them."</p></div>
+        <div class="bonus-card"><span class="bonus-emoji">🌿</span><p class="bonus-name">Dry Brushing</p><p class="bonus-desc">Before your shower, two minutes. Brush toward the heart. It wakes up your skin and gives you a minute that belongs to nobody else.</p></div>
+        <div class="bonus-card"><span class="bonus-emoji">☀️</span><p class="bonus-name">Sun With the Kids</p><p class="bonus-desc">Take the read-aloud or the snack outside. Ten minutes of daylight counts, and you do not have to find extra time for it.</p></div>
+        <div class="bonus-card"><span class="bonus-emoji">🦶</span><p class="bonus-name">Barefoot Outside</p><p class="bonus-desc">Five minutes on grass or dirt while the kids play. Feet on the ground, phone in the house.</p></div>
+        <div class="bonus-card"><span class="bonus-emoji">📖</span><p class="bonus-name">Evening Brain Dump</p><p class="bonus-desc">Five minutes before bed. Write the lists, the guilt, the thing you said at dinner. Do not reread it. Get it out of your head so it stops running while you sleep.</p></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+</div>
+
+<footer class="page-footer">
+  <p>Twenty minutes for you, before the day gets its turn.</p>
+  <div style="width:36px;height:1px;background:var(--gold);margin:12px auto;"></div>
+  <span class="sig">Yolanda</span><br>
+  <a class="cta" href="https://www.skool.com/the-aligned-mama-hub-7572" target="_blank" rel="noopener">Join the Village</a>
+</footer>
+
+<script>
+/* ── TABS ── */
+function showTab(name,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  btn.classList.add('active');
+  const sel=document.getElementById('mobileNavSelect');
+  if(sel)sel.value=name;
+  if(name==='clearing')initAudio();
+  setTimeout(observeTimeline,60);
+}
+function navToTab(name){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+  const panel=document.getElementById('panel-'+name);
+  if(panel)panel.classList.add('active');
+  const btn=document.querySelector(`.nav-item[onclick*="'${name}'"]`);
+  if(btn)btn.classList.add('active');
+  const sel=document.getElementById('mobileNavSelect');
+  if(sel)sel.value=name;
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(observeTimeline,60);
+}
+function showTabByName(name){navToTab(name);}
+
+/* ── TIMELINE ── */
+function observeTimeline(){
+  const items=document.querySelectorAll('.timeline-item');
+  const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*80);});},{threshold:0.1});
+  items.forEach(el=>{el.classList.remove('visible');obs.observe(el);});
+}
+observeTimeline();
+
+/* ── EFT TOGGLE ── */
+function toggleEft(id){const el=document.getElementById(id);const was=el.classList.contains('open');document.querySelectorAll('.eft-script-card').forEach(v=>v.classList.remove('open'));if(!was)el.classList.add('open');}
+
+/* ── AUDIO PLAYER ── */
+let audio=null,playBtn=null,statusEl=null,timeEl=null,fillEl=null,trackTimeEl=null;
+let audioReady=false;
+
+function fmt(s){if(isNaN(s))return'--:--';const m=Math.floor(s/60);return`${m}:${Math.floor(s%60).toString().padStart(2,'0')}`;}
+
+function initAudio(){
+  if(audioReady)return;
+  audio=document.getElementById('clearingAudio');
+  playBtn=document.getElementById('apPlayBtn');
+  statusEl=document.getElementById('apStatus');
+  timeEl=document.getElementById('apTime');
+  fillEl=document.getElementById('apFill');
+  trackTimeEl=document.getElementById('apTrackTime');
+  if(!audio)return;
+  audioReady=true;
+  audio.addEventListener('play',()=>{playBtn.classList.add('playing');statusEl.textContent='Playing, let it work 🌀';});
+  audio.addEventListener('pause',()=>{playBtn.classList.remove('playing');statusEl.textContent='Paused';});
+  audio.addEventListener('ended',()=>{playBtn.classList.remove('playing');statusEl.textContent='Complete ✓';fillEl.style.width='100%';});
+  audio.addEventListener('timeupdate',()=>{
+    if(!audio.duration)return;
+    const pct=(audio.currentTime/audio.duration)*100;
+    fillEl.style.width=pct+'%';
+    timeEl.textContent=fmt(audio.currentTime);
+    trackTimeEl.textContent=`${fmt(audio.currentTime)} / ${fmt(audio.duration)}`;
+  });
+  audio.addEventListener('error',()=>{statusEl.textContent='Audio unavailable, check connection';playBtn.classList.remove('playing');});
+  audio.addEventListener('canplay',()=>{if(statusEl.textContent==='Ready to play')statusEl.textContent='Ready, press play';});
+}
+
+function toggleAudio(){
+  initAudio();
+  if(!audio)return;
+  if(audio.paused){
+    audio.play().catch(()=>{statusEl.textContent='Tap again to play';});
+  } else {
+    audio.pause();
+  }
+}
+
+function seekAudio(e){
+  initAudio();
+  if(!audio||!audio.duration)return;
+  const pct=e.offsetX/document.getElementById('apTrack').offsetWidth;
+  audio.currentTime=pct*audio.duration;
+}
+
+/* ── BREATHING ENGINE ── */
+const BREATH_TECHNIQUES = {
+  box: {
+    title: 'Box Breathing',
+    sub: 'Four equal counts. Use this to anchor your focus.',
+    btnLabel: 'Begin Box Breathing',
+    rounds: 4,
+    phases: [
+      {label:'INHALE',  cue:'Breathe in slowly through your nose.',  dur:4, scale:1.6,  bg:'rgba(97,18,40,0.35)', showCount:true},
+      {label:'HOLD',    cue:'Hold still. Stay with it.',             dur:4, scale:1.6,  bg:'rgba(230,136,199,0.3)', showCount:true},
+      {label:'EXHALE',  cue:'Let it all the way out.',               dur:4, scale:0.88, bg:'rgba(97,18,40,0.1)',  showCount:true},
+      {label:'HOLD',    cue:'Empty. Pause before the next breath.',  dur:4, scale:0.88, bg:'rgba(230,136,199,0.1)', showCount:true}
+    ]
+  },
+  '478': {
+    title: '4-7-8 Breathing',
+    sub: 'The long exhale is where the release happens.',
+    btnLabel: 'Begin 4-7-8 Breathing',
+    rounds: 3,
+    phases: [
+      {label:'INHALE',  cue:'In through your nose.',                   dur:4, scale:1.6,  bg:'rgba(97,18,40,0.35)',  showCount:true},
+      {label:'HOLD',    cue:'Hold. Let the breath settle.',            dur:7, scale:1.6,  bg:'rgba(230,136,199,0.35)', showCount:true},
+      {label:'EXHALE',  cue:'Out slowly through your mouth.',         dur:8, scale:0.88, bg:'rgba(97,18,40,0.08)',  showCount:true}
+    ]
+  },
+  lion: {
+    title: "Lion's Breath",
+    sub: 'Three rounds. Let it be loud.',
+    btnLabel: "Begin Lion's Breath",
+    rounds: 3,
+    phases: [
+      {label:'INHALE',        cue:'Inhale deeply through your nose.',              dur:4, scale:1.6,  bg:'rgba(97,18,40,0.35)',  showCount:true},
+      {label:'GET READY',     cue:'Open your mouth wide. Stick out your tongue.',  dur:2, scale:1.6,  bg:'rgba(230,136,199,0.4)',  showCount:false},
+      {label:'EXHALE: HAAA', cue:'Push it all out with a "haaa" sound.',          dur:4, scale:0.82, bg:'rgba(230,136,199,0.2)',  showCount:true},
+      {label:'HOLD EMPTY',    cue:'Stay empty. Let it settle.',                    dur:3, scale:0.82, bg:'rgba(230,136,199,0.08)', showCount:true},
+      {label:'INHALE',        cue:'Slow breath in through your nose.',             dur:3, scale:1.6,  bg:'rgba(97,18,40,0.2)',   showCount:true},
+      {label:'RESET',         cue:'Close your mouth. Ready for the next round.',   dur:2, scale:1.0,  bg:'rgba(97,18,40,0.06)',  showCount:false}
+    ]
+  },
+  nostril: {
+    title: 'Alternate Nostril',
+    sub: 'Right thumb closes right nostril to start.',
+    btnLabel: 'Begin Alternate Nostril',
+    rounds: 5,
+    phases: [
+      {label:'INHALE LEFT',  cue:'Close right nostril. Inhale through the left.',  dur:4, scale:1.6,  bg:'rgba(97,18,40,0.35)', showCount:true},
+      {label:'HOLD',         cue:'Both nostrils closed. Hold.',                    dur:2, scale:1.6,  bg:'rgba(230,136,199,0.3)', showCount:true},
+      {label:'EXHALE RIGHT', cue:'Close left nostril. Exhale through the right.', dur:4, scale:0.88, bg:'rgba(97,18,40,0.1)',  showCount:true},
+      {label:'INHALE RIGHT', cue:'Keep left closed. Inhale through the right.',   dur:4, scale:1.6,  bg:'rgba(97,18,40,0.28)', showCount:true},
+      {label:'HOLD',         cue:'Both nostrils closed. Hold.',                    dur:2, scale:1.6,  bg:'rgba(230,136,199,0.3)', showCount:true},
+      {label:'EXHALE LEFT',  cue:'Close right nostril. Exhale through the left.', dur:4, scale:0.88, bg:'rgba(97,18,40,0.1)',  showCount:true}
+    ]
+  }
+};
+
+let breathRunning=false;
+let currentTechnique='box';
+
+function selectBreath(technique, cardEl){
+  if(breathRunning) stopBreath();
+  currentTechnique=technique;
+  document.querySelectorAll('.breath-card').forEach(c=>c.classList.remove('selected'));
+  cardEl.classList.add('selected');
+  const t=BREATH_TECHNIQUES[technique];
+  document.getElementById('breathTitle').textContent=t.title;
+  document.getElementById('breathBtn').textContent=t.btnLabel;
+  const c=document.getElementById('breathCircle');
+  document.getElementById('breathNum').textContent='●';
+  document.getElementById('breathInstruction').textContent='';
+  c.style.transform='scale(1)';
+  c.style.background='radial-gradient(circle,rgba(97,18,40,0.3),rgba(97,18,40,0.06))';
+  c.style.transition='none';
+  document.getElementById('breathVisualSub').textContent=t.sub;
+  const sc=document.getElementById('breathSubcue');
+  sc.textContent=''; sc.classList.remove('visible');
+  document.getElementById('breathRounds').textContent='';
+  document.querySelector('.breath-visual').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function stopBreath(){
+  breathRunning=false;
+  const t=BREATH_TECHNIQUES[currentTechnique];
+  document.getElementById('breathBtn').textContent=t.btnLabel;
+  document.getElementById('breathInstruction').textContent='';
+  document.getElementById('breathVisualSub').textContent=t.sub;
+  const sc=document.getElementById('breathSubcue');
+  sc.textContent=''; sc.classList.remove('visible');
+  document.getElementById('breathRounds').textContent='';
+  const c=document.getElementById('breathCircle');
+  document.getElementById('breathNum').textContent='●';
+  c.style.transform='scale(1)';
+  c.style.background='radial-gradient(circle,rgba(97,18,40,0.3),rgba(97,18,40,0.06))';
+}
+
+function startBreath(){
+  if(breathRunning){stopBreath();return;}
+  breathRunning=true;
+  document.getElementById('breathBtn').textContent='Stop';
+  const t=BREATH_TECHNIQUES[currentTechnique];
+  const phases=t.phases;
+  let pi=0,rounds=0;
+
+  function showCue(ph){
+    const sc=document.getElementById('breathSubcue');
+    sc.classList.remove('visible');
+    sc.textContent=ph.cue;
+    setTimeout(()=>sc.classList.add('visible'),50);
+  }
+
+  function runPhase(){
+    if(!breathRunning)return;
+    const ph=phases[pi];
+    const c=document.getElementById('breathCircle');
+    const instr=document.getElementById('breathInstruction');
+    const rnd=document.getElementById('breathRounds');
+
+    instr.textContent=ph.label;
+    showCue(ph);
+    c.style.background=`radial-gradient(circle,${ph.bg},rgba(97,18,40,0.04))`;
+    c.style.transition=`transform ${ph.dur*1000-60}ms ease`;
+    c.style.transform=`scale(${ph.scale})`;
+    rnd.textContent=`Round ${rounds+1} of ${t.rounds}`;
+    const num=document.getElementById('breathNum');
+
+    if(ph.showCount){
+      let count=ph.dur;
+      num.textContent=count;
+      const timer=setInterval(()=>{
+        if(!breathRunning){clearInterval(timer);return;}
+        count--;
+        if(count>0){num.textContent=count;}
+        else{clearInterval(timer);advance();}
+      },1000);
+    } else {
+      num.textContent='';
+      setTimeout(()=>{if(breathRunning)advance();},ph.dur*1000);
+    }
+  }
+
+  function advance(){
+    pi++;
+    if(pi>=phases.length){
+      pi=0; rounds++;
+      if(rounds>=t.rounds){
+        breathRunning=false;
+        document.getElementById('breathInstruction').textContent='COMPLETE';
+        const sc=document.getElementById('breathSubcue');
+        sc.textContent='Take a slow breath and notice how you feel.';
+        sc.classList.add('visible');
+        const c=document.getElementById('breathCircle');
+        document.getElementById('breathNum').textContent='✓';
+        c.style.transform='scale(1)';
+        c.style.background='radial-gradient(circle,rgba(230,136,199,0.35),rgba(230,136,199,0.05))';
+        document.getElementById('breathBtn').textContent='Begin Again';
+        document.getElementById('breathRounds').textContent='';
+        return;
+      }
+    }
+    runPhase();
+  }
+
+  runPhase();
+}
+
+/* ── EFT INTENSITY SCALE ── */
+const eftScores = {};
+function setScale(eftId, phase, value, btn){
+  const key = eftId + '-' + phase;
+  // Clear previous selection in this group
+  const group = document.getElementById('scale-' + eftId + '-' + phase);
+  group.querySelectorAll('.eft-scale-btn').forEach(b => {
+    b.classList.remove('selected-before','selected-after');
+  });
+  btn.classList.add('selected-' + phase);
+  eftScores[key] = value;
+
+  // If both before and after are set, show the shift
+  const beforeKey = eftId + '-before';
+  const afterKey  = eftId + '-after';
+  if(eftScores[beforeKey] !== undefined && eftScores[afterKey] !== undefined){
+    const before = eftScores[beforeKey];
+    const after  = eftScores[afterKey];
+    const drop   = before - after;
+    const resultEl = document.getElementById('scale-result-' + eftId + '-after');
+    if(resultEl){
+      if(drop > 0){
+        resultEl.textContent = `You moved from a ${before} to a ${after}. That's a real shift. If it's still above a 3, tap another round.`;
+      } else if(drop === 0){
+        resultEl.textContent = `Still at ${after}. That's okay. Tap another round with the same script and check again.`;
+      } else {
+        resultEl.textContent = `You went from ${before} to ${after}. Sometimes it climbs before it lets go. Stay with it.`;
+      }
+      resultEl.classList.add('visible');
+    }
+  }
+}
+</script>
+</body>
+</html>
